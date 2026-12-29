@@ -37,12 +37,12 @@ COPY apps/web/package.json ./apps/web/
 # Install production dependencies only
 RUN npm ci --omit=dev
 
-# Copy Prisma schema for runtime
+# Copy Prisma schema and config for runtime migrations
 COPY apps/api/prisma ./apps/api/prisma/
+COPY apps/api/prisma.config.ts ./apps/api/prisma.config.ts
 
-# Copy built code from builder stage
+# Copy built code from builder stage (includes generated Prisma client)
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
-COPY --from=builder /app/apps/api/generated ./apps/api/generated
 
 # Expose Fastify port
 EXPOSE 3000

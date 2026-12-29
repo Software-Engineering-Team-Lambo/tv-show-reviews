@@ -29,7 +29,7 @@ export default async function globalSetup() {
   // Reset the test database - apply schema fresh
   try {
     console.log("📦 Pushing schema to test database...");
-    execSync("npx prisma db push --force-reset --skip-generate", {
+    execSync("npx prisma db push --force-reset", {
       env,
       cwd,
       stdio: "inherit",

@@ -19,9 +19,6 @@
     "dev:start": "fastify start --ignore-watch=.ts$ -w -l info -P dist/app.js",
     "seed": "tsx prisma/seed.ts"
   },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -32,7 +29,8 @@
     "@fastify/jwt": "^10.2.10",
     "@fastify/sensible": "^6.0.8",
     "@fastify/type-provider-typebox": "^6.3.1",
-    "@prisma/client": "^6.19.3",
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "@sinclair/typebox": "^0.34.52",
     "argon2": "^0.45.3",
     "dotenv": "^17.4.2",
@@ -48,7 +46,7 @@
     "concurrently": "^9.2.5",
     "eslint": "^9.39.5",
     "fastify-tsconfig": "^3.0.0",
-    "prisma": "^6.19.3",
+    "prisma": "^7.10.1",
     "tsx": "^4.23.16",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.79.0",
