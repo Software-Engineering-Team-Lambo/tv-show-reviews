@@ -4,7 +4,6 @@ import type { Static } from "@sinclair/typebox";
 import type {
   SearchResult,
   FilterOptions,
-  SortBy,
   ShowWhereInput,
   ShowOrderByInput,
 } from "../types/search.js";
@@ -122,8 +121,7 @@ const search: FastifyPluginAsync = async (fastify, _opts): Promise<void> => {
 
       // Build the orderBy clause with proper typing
       const orderBy: ShowOrderByInput = (() => {
-        const sortByValue = sortBy as SortBy;
-        switch (sortByValue) {
+        switch (sortBy) {
           case "rating":
             // Sort by average rating (need to calculate)
             return { reviews: { _count: "desc" } }; // Fallback to review count for now

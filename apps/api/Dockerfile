@@ -3,7 +3,7 @@
 # Build command: docker build -f apps/api/Dockerfile .
 
 # Stage 1: Build TypeScript
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -25,7 +25,7 @@ RUN npx prisma generate
 RUN npm run build:ts
 
 # Stage 2: Production image
-FROM node:22-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
