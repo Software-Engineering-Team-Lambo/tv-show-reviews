@@ -1,4 +1,4 @@
-import { Prisma, type Show } from "../../generated/prisma/index.js";
+import { Prisma, type Show } from "../generated/prisma/client.ts";
 
 // Tab types for pagination
 export type ProfileTab = "reviews" | "favorites" | "watchlist";

@@ -15,11 +15,19 @@ if (fs.existsSync(envTestPath)) {
 }
 
 import Fastify from "fastify";
-import { PrismaClient } from "../generated/prisma/index.js";
+import { PrismaClient } from "../src/generated/prisma/client.ts";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import app from "../src/app.js";
 
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error("DATABASE_URL environment variable is not set");
+}
+
 // Create a Prisma client for test utilities
-export const prisma = new PrismaClient();
+export const prisma = new PrismaClient({
+  adapter: new PrismaMariaDb(connectionString),
+});
 
 /**
  * Build a Fastify app instance for testing

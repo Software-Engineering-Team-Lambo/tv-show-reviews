@@ -24,7 +24,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "npm"
 
       - name: Install dependencies
@@ -124,7 +124,7 @@ jobs:
             # Run Prisma migrations (applies pending migrations only)
             echo "Running database migrations..."
             docker compose -f docker-compose.prod.yml --env-file .env.production run --rm -T api \
-              npx prisma migrate deploy --schema=./apps/api/prisma/schema.prisma < /dev/null
+              npm run db:migrate:deploy -w api < /dev/null
             
             echo "✅ Migrations completed successfully"
             echo "About to start services..."
@@ -141,11 +141,12 @@ jobs:
             # Clean up old images
             docker image prune -f
             
-            # Note: Database seeding is MANUAL (can be run anytime)
-            # To seed production database: 
-            #   docker compose -f docker-compose.prod.yml --env-file .env.production run --rm api npm run seed
-            # This seeds data AND downloads images to persistent volume. Images persist across deployments.
-            # You can reseed/update the database anytime without triggering a new deployment.
+            # Note: Database seeding is MANUAL (not run by deploys) and only needed once
+            # (the production database is already seeded; the seed script skips if data exists).
+            # To seed/reseed an empty database from this image:
+            #   docker compose -f docker-compose.prod.yml --env-file .env.production run --rm api \
+            #     npm run seed -w api
+            # This seeds data AND downloads images to the persistent show_images volume.
             
             # Logout from GHCR
             docker logout ghcr.io

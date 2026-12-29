@@ -1,4 +1,6 @@
-import { PrismaClient } from "../generated/prisma/index.js";
+import "dotenv/config";
+import { PrismaClient } from "../src/generated/prisma/client.ts";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import type {
   TmdbPopularShowsResponse,
   TmdbShowDetails,
@@ -12,7 +14,13 @@ import {
 import crypto from "crypto";
 import argon2 from "argon2";
 
-const prisma = new PrismaClient();
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error("DATABASE_URL environment variable is not set");
+}
+const prisma = new PrismaClient({
+  adapter: new PrismaMariaDb(connectionString),
+});
 
 /**
  * Database Seed Script

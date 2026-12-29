@@ -1,6 +1,6 @@
 import type { FastifyPluginAsync } from "fastify";
 import { type Static, Type } from "@sinclair/typebox";
-import { Prisma } from "../../generated/prisma/index.js";
+import { Prisma } from "../generated/prisma/client.ts";
 import {
   type ProfileTab,
   type PublicProfileUser,

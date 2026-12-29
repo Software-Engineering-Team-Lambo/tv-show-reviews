@@ -46,6 +46,9 @@ jobs:
         run: npm run build -w=web
 
   test:
+    # Dependabot PRs don't get repository secrets (TMDB_API_KEY), so skip the
+    # seeding-dependent jobs on those runs; lint/typecheck/build still runs.
+    if: ${{ github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
 
     services:
@@ -87,6 +90,8 @@ jobs:
           JWT_SECRET: test-jwt-secret-key
 
   e2e-test:
+    # See above: skip TMDB-dependent E2E on Dependabot PRs without secrets.
+    if: ${{ github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
 
     services:
