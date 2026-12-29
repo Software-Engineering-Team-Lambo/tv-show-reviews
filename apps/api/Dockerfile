@@ -44,6 +44,9 @@ COPY apps/api/prisma.config.ts ./apps/api/prisma.config.ts
 # Copy built code from builder stage (includes generated Prisma client)
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
 
+# Copy generated client TypeScript source for the seed script
+COPY --from=builder /app/apps/api/src/generated ./apps/api/src/generated
+
 # Expose Fastify port
 EXPOSE 3000
 
