@@ -1,6 +1,7 @@
 import fp from "fastify-plugin";
-import { FastifyPluginAsync } from "fastify";
-import { PrismaClient } from "../../generated/prisma";
+import type { FastifyPluginAsync } from "fastify";
+import { PrismaClient } from "../generated/prisma/client.ts";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 
 // Use TypeScript module augmentation to declare the type of server.prisma to be PrismaClient
 declare module "fastify" {
@@ -10,7 +11,13 @@ declare module "fastify" {
 }
 
 const prismaPlugin: FastifyPluginAsync = fp(async (server, _options) => {
-  const prisma = new PrismaClient();
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error("DATABASE_URL environment variable is not set");
+  }
+
+  const adapter = new PrismaMariaDb(connectionString);
+  const prisma = new PrismaClient({ adapter });
 
   await prisma.$connect();
 

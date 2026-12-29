@@ -33,11 +33,14 @@ export default tseslint.config(
     ignores: [
       "dist/**",
       "generated/**",
+      "src/generated/**",
       "node_modules/**",
       "test/**",
       "prisma/**",
+      "prisma.config.ts",
       "*.js",
       "*.mjs",
+      "vitest.config.ts",
     ],
   }
 );

@@ -3,7 +3,7 @@
 # Build command: docker build -f apps/api/Dockerfile .
 
 # Stage 1: Build TypeScript
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -25,7 +25,7 @@ RUN npx prisma generate
 RUN npm run build:ts
 
 # Stage 2: Production image
-FROM node:22-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
@@ -37,12 +37,15 @@ COPY apps/web/package.json ./apps/web/
 # Install production dependencies only
 RUN npm ci --omit=dev
 
-# Copy Prisma schema for runtime
+# Copy Prisma schema and config for runtime migrations
 COPY apps/api/prisma ./apps/api/prisma/
+COPY apps/api/prisma.config.ts ./apps/api/prisma.config.ts
 
-# Copy built code from builder stage
+# Copy built code from builder stage (includes generated Prisma client)
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
-COPY --from=builder /app/apps/api/generated ./apps/api/generated
+
+# Copy generated client TypeScript source for the seed script
+COPY --from=builder /app/apps/api/src/generated ./apps/api/src/generated
 
 # Expose Fastify port
 EXPOSE 3000
